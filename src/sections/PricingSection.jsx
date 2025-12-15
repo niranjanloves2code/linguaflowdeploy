@@ -25,77 +25,77 @@ const PricingSection = () => {
     threshold: 0.1,
   });
 
-  const pricingRounds = [
-    {
-      round: 'Early Bird',
-      deadline: 'Dec 21, 2025',
-      interviews: 'January 2026',
-      applicationFee: '₹ 500',
-      courseFee: '₹ 24,999',
-      discount: 'Save 40%',
-      seats: 'Only 25 seats',
-      color: 'from-emerald-500 to-green-500',
-      highlight: true,
-      features: [
-        'Free speaking assessment',
-        '2 extra 1:1 coaching sessions',
-        'Lifetime access to resources',
-        'Priority placement in small groups'
-      ],
-      note: 'Best value - 40% discount on total program fee. Limited to first 25 registrations.'
-    },
-    {
-      round: 'Round 1',
-      deadline: 'Feb 15, 2026',
-      interviews: 'February - March 2026',
-      applicationFee: '₹ 750',
-      courseFee: '₹ 34,999',
-      discount: 'Save 20%',
-      seats: '30 seats available',
-      color: 'from-blue-500 to-cyan-500',
-      features: [
-        'Free speaking assessment',
-        '1 extra 1:1 coaching session',
-        '12-month resource access',
-        'Standard group placement'
-      ],
-      note: 'Seats typically 50% full by end of Round 1. Early application recommended.'
-    },
-    {
-      round: 'Round 2',
-      deadline: 'April 12, 2026',
-      interviews: 'April - May 2026',
-      applicationFee: '₹ 1,000',
-      courseFee: '₹ 39,999',
-      discount: 'Save 10%',
-      seats: '20 seats remaining',
-      color: 'from-violet-500 to-purple-500',
-      features: [
-        'Free speaking assessment',
-        'Standard 1:1 sessions',
-        '6-month resource access',
-        'Standard group placement'
-      ],
-      note: 'Final discounted round. Regular pricing applies from Round 3 onward.'
-    },
-    {
-      round: 'Round 3',
-      deadline: 'June 7, 2026',
-      interviews: 'June 2026',
-      applicationFee: '₹ 1,500',
-      courseFee: '₹ 44,999',
-      discount: 'Regular Price',
-      seats: 'Limited availability',
-      color: 'from-amber-500 to-orange-500',
-      features: [
-        'Free speaking assessment',
-        'Standard 1:1 sessions',
-        '3-month resource access',
-        'Based on availability'
-      ],
-      note: 'Final round closes immediately after seats are filled. Typically 80% full by Round 3.'
-    }
-  ];
+  // const pricingRounds = [
+  //   {
+  //     round: 'Early Bird',
+  //     deadline: 'Dec 21, 2025',
+  //     interviews: 'January 2026',
+  //     applicationFee: '₹ 500',
+  //     courseFee: '₹ 24,999',
+  //     discount: 'Save 40%',
+  //     seats: 'Only 25 seats',
+  //     color: 'from-emerald-500 to-green-500',
+  //     highlight: true,
+  //     features: [
+  //       'Free speaking assessment',
+  //       '2 extra 1:1 coaching sessions',
+  //       'Lifetime access to resources',
+  //       'Priority placement in small groups'
+  //     ],
+  //     note: 'Best value - 40% discount on total program fee. Limited to first 25 registrations.'
+  //   },
+  //   {
+  //     round: 'Round 1',
+  //     deadline: 'Feb 15, 2026',
+  //     interviews: 'February - March 2026',
+  //     applicationFee: '₹ 750',
+  //     courseFee: '₹ 34,999',
+  //     discount: 'Save 20%',
+  //     seats: '30 seats available',
+  //     color: 'from-blue-500 to-cyan-500',
+  //     features: [
+  //       'Free speaking assessment',
+  //       '1 extra 1:1 coaching session',
+  //       '12-month resource access',
+  //       'Standard group placement'
+  //     ],
+  //     note: 'Seats typically 50% full by end of Round 1. Early application recommended.'
+  //   },
+  //   {
+  //     round: 'Round 2',
+  //     deadline: 'April 12, 2026',
+  //     interviews: 'April - May 2026',
+  //     applicationFee: '₹ 1,000',
+  //     courseFee: '₹ 39,999',
+  //     discount: 'Save 10%',
+  //     seats: '20 seats remaining',
+  //     color: 'from-violet-500 to-purple-500',
+  //     features: [
+  //       'Free speaking assessment',
+  //       'Standard 1:1 sessions',
+  //       '6-month resource access',
+  //       'Standard group placement'
+  //     ],
+  //     note: 'Final discounted round. Regular pricing applies from Round 3 onward.'
+  //   },
+  //   {
+  //     round: 'Round 3',
+  //     deadline: 'June 7, 2026',
+  //     interviews: 'June 2026',
+  //     applicationFee: '₹ 1,500',
+  //     courseFee: '₹ 44,999',
+  //     discount: 'Regular Price',
+  //     seats: 'Limited availability',
+  //     color: 'from-amber-500 to-orange-500',
+  //     features: [
+  //       'Free speaking assessment',
+  //       'Standard 1:1 sessions',
+  //       '3-month resource access',
+  //       'Based on availability'
+  //     ],
+  //     note: 'Final round closes immediately after seats are filled. Typically 80% full by Round 3.'
+  //   }
+  // ];
 
   const includedFeatures = [
     { icon: Video, text: '60+ Live Interactive Sessions', color: 'text-blue-600', bg: 'bg-blue-100' },
@@ -152,7 +152,7 @@ const PricingSection = () => {
         {/* Main Pricing Table */}
         <div ref={ref} className="mb-16 overflow-hidden">
           {/* Table Header */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1 }}
@@ -173,197 +173,10 @@ const PricingSection = () => {
             <div className="col-span-2">
               <h3 className="text-sm font-semibold text-neutral-500 uppercase tracking-wider">6-Month Program Fee</h3>
             </div>
-          </motion.div>
+          </motion.div> */}
 
           {/* Pricing Cards */}
-          <div className="space-y-6">
-            {pricingRounds.map((round, index) => (
-              <motion.div
-                key={round.round}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: 0.2 + index * 0.1 }}
-                whileHover={{ y: -5 }}
-                className={`bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden border-2 ${
-                  round.highlight ? 'border-emerald-500' : 'border-white/20'
-                } relative group`}
-              >
-                {/* Highlight Badge */}
-                {round.highlight && (
-                  <motion.div
-                    initial={{ rotate: -45, y: -40, x: -40 }}
-                    animate={inView ? { rotate: -45, y: 0, x: 0 } : {}}
-                    transition={{ delay: 0.3 + index * 0.1, type: "spring" }}
-                    className="absolute top-6 left-6 bg-gradient-to-r from-emerald-500 to-green-500 text-white px-6 py-2 -rotate-45 -translate-x-8 -translate-y-8 z-10"
-                  >
-                    <span className="text-sm font-bold">RECOMMENDED</span>
-                  </motion.div>
-                )}
-
-                <div className="p-6 lg:p-8">
-                  {/* Mobile Header */}
-                  <div className="lg:hidden mb-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <div>
-                        <h3 className="text-2xl font-bold text-neutral-800">{round.round}</h3>
-                        <div className="inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r from-emerald-100 to-green-100 border border-emerald-200 mt-2">
-                          <Zap className="w-3 h-3 text-emerald-600 mr-1" />
-                          <span className="text-sm font-medium text-emerald-700">{round.discount}</span>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-3xl font-bold text-neutral-800">{round.courseFee}</div>
-                        <div className="text-sm text-neutral-500">6-month program</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Desktop Grid */}
-                  <div className="grid lg:grid-cols-6 gap-4 items-center">
-                    {/* Round */}
-                    <div className="col-span-1">
-                      <div className="flex items-center space-x-4">
-                        <motion.div
-                          whileHover={{ rotate: 360 }}
-                          transition={{ duration: 0.5 }}
-                          className={`w-12 h-12 rounded-xl bg-gradient-to-br ${round.color} flex items-center justify-center flex-shrink-0`}
-                        >
-                          <span className="text-white font-bold text-lg">{index + 1}</span>
-                        </motion.div>
-                        <div>
-                          <h3 className="text-xl font-bold text-neutral-800">{round.round}</h3>
-                          <div className="flex items-center mt-1">
-                            <Users className="w-4 h-4 text-neutral-400 mr-1" />
-                            <span className="text-sm text-neutral-500">{round.seats}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Deadline */}
-                    <div className="col-span-1">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                          <Calendar className="w-5 h-5 text-blue-600" />
-                        </div>
-                        <div>
-                          <div className="text-lg font-semibold text-neutral-800">{round.deadline}</div>
-                          <div className="text-sm text-neutral-500">Deadline</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Interviews */}
-                    <div className="col-span-1">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 rounded-lg bg-violet-100 flex items-center justify-center">
-                          <MessageCircle className="w-5 h-5 text-violet-600" />
-                        </div>
-                        <div>
-                          <div className="text-lg font-semibold text-neutral-800">{round.interviews}</div>
-                          <div className="text-sm text-neutral-500">Interviews</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Application Fee */}
-                    <div className="col-span-1">
-                      <div className="bg-neutral-50 rounded-xl p-4 text-center">
-                        <div className="text-2xl font-bold text-neutral-800">{round.applicationFee}</div>
-                        <div className="text-sm text-neutral-500">Application Fee</div>
-                      </div>
-                    </div>
-
-                    {/* Course Fee */}
-                    <div className="col-span-2">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-3xl lg:text-4xl font-bold text-neutral-800">{round.courseFee}</div>
-                          <div className="flex items-center space-x-2 mt-2">
-                            <div className="inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r from-primary-100 to-primary-50 border border-primary-200">
-                              <Clock className="w-3 h-3 text-primary-600 mr-1" />
-                              <span className="text-sm font-medium text-primary-700">6 Months</span>
-                            </div>
-                            <div className="inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r from-secondary-100 to-secondary-50 border border-secondary-200">
-                              <TrendingUp className="w-3 h-3 text-secondary-600 mr-1" />
-                              <span className="text-sm font-medium text-secondary-700">{round.discount}</span>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          className={`px-6 py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all duration-300 ${
-                            round.highlight
-                              ? 'bg-gradient-to-r from-emerald-500 to-green-500 text-white'
-                              : 'bg-gradient-to-r from-primary-500 to-primary-600 text-white'
-                          }`}
-                        >
-                          Apply Now
-                          <ChevronRight className="w-4 h-4 ml-2 inline" />
-                        </motion.button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Features & Note */}
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    transition={{ duration: 0.3 }}
-                    className="mt-6 pt-6 border-t border-neutral-100"
-                  >
-                    <div className="grid lg:grid-cols-2 gap-6">
-                      {/* Features */}
-                      <div>
-                        <h4 className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-3">
-                          Included Features
-                        </h4>
-                        <div className="space-y-2">
-                          {round.features.map((feature, featureIndex) => (
-                            <motion.div
-                              key={feature}
-                              initial={{ opacity: 0, x: -10 }}
-                              animate={inView ? { opacity: 1, x: 0 } : {}}
-                              transition={{ delay: 0.4 + index * 0.1 + featureIndex * 0.05 }}
-                              className="flex items-center space-x-2"
-                            >
-                              <CheckCircle className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                              <span className="text-sm text-neutral-700">{feature}</span>
-                            </motion.div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Note */}
-                      <div className="bg-gradient-to-r from-blue-50 to-blue-100/50 rounded-xl p-4">
-                        <div className="flex items-start space-x-3">
-                          <Sparkles className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                          <div>
-                            <p className="text-sm text-neutral-700">{round.note}</p>
-                            {round.highlight && (
-                              <motion.div
-                                animate={{ scale: [1, 1.1, 1] }}
-                                transition={{ duration: 2, repeat: Infinity }}
-                                className="inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r from-emerald-500 to-green-500 text-white text-xs font-bold mt-2"
-                              >
-                                <Star className="w-3 h-3 mr-1" />
-                                Most Popular Choice
-                              </motion.div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
-
-                {/* Hover Glow Effect */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-              </motion.div>
-            ))}
-          </div>
+          
         </div>
 
         {/* Included Features Section */}

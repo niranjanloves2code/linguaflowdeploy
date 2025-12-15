@@ -66,12 +66,12 @@ const TestimonialSection = () => {
           >
             {/* Quote Icon */}
             <motion.div
-              initial={{ scale: 0, rotate: -180 }}
-              animate={inView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -180 }}
-              transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+              initial={{ scale: 0 }}
+              animate={inView ? { scale: 1 } : { scale: 0 }}
+              transition={{ delay: 0.2 }}
               className="absolute -top-4 -left-4"
             >
-              <div className="w-16 h-16 bg-gradient-to-br from-primary-100 to-primary-50 rounded-2xl flex items-center justify-center shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-primary-100 to-primary-50 rounded-2xl flex items-center justify-center">
                 <Quote className="w-8 h-8 text-primary-600" />
               </div>
             </motion.div>
@@ -98,18 +98,6 @@ const TestimonialSection = () => {
                     <div className="absolute inset-0 flex items-center justify-center text-white font-bold text-xl">
                       AS
                     </div>
-                    
-                    {/* Decorative rings */}
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                      className="absolute inset-0 border-2 border-primary-300/30 rounded-full"
-                    ></motion.div>
-                    <motion.div
-                      animate={{ rotate: -360 }}
-                      transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                      className="absolute inset-2 border-2 border-primary-200/20 rounded-full"
-                    ></motion.div>
                   </div>
                   
                   {/* Verified Badge */}
@@ -150,16 +138,8 @@ const TestimonialSection = () => {
             </div>
 
             {/* Decorative Elements */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity }}
-              className="absolute -bottom-6 -right-6 w-24 h-24 bg-gradient-to-br from-secondary-100/30 to-primary-100/30 rounded-3xl -z-10 blur-xl"
-            ></motion.div>
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 3, repeat: Infinity, delay: 1 }}
-              className="absolute -top-6 -left-6 w-20 h-20 bg-gradient-to-br from-primary-100/20 to-blue-100/20 rounded-2xl -z-10 blur-xl"
-            ></motion.div>
+            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-gradient-to-br from-secondary-100/30 to-primary-100/30 rounded-3xl -z-10 blur-xl"></div>
+            <div className="absolute -top-6 -left-6 w-20 h-20 bg-gradient-to-br from-primary-100/20 to-blue-100/20 rounded-2xl -z-10 blur-xl"></div>
           </motion.div>
 
           {/* Right Content - Stats */}
@@ -172,36 +152,24 @@ const TestimonialSection = () => {
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 30, scale: 0.9 }}
-                animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: stat.delay, duration: 0.6 }}
-                whileHover={{ y: -5, scale: 1.02 }}
                 className="group"
               >
-                <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-white/20 h-full">
-                  {/* Icon Container with Animation */}
-                  <motion.div
-                    initial={{ rotate: 0 }}
-                    whileHover={{ rotate: 360 }}
-                    transition={{ duration: 0.6 }}
-                    className="relative mb-4"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary-400/20 to-secondary-400/20 rounded-xl blur-sm group-hover:blur-md transition-all duration-300"></div>
-                    <div className="relative w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center shadow-md">
+                <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20 h-full">
+                  {/* Icon Container */}
+                  <div className="mb-4">
+                    <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center">
                       <stat.icon className="w-6 h-6 text-white" />
                     </div>
-                  </motion.div>
+                  </div>
 
-                  {/* Stat Number with Counting Animation */}
+                  {/* Stat Number */}
                   <div className="mb-2">
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.5 }}
-                      animate={inView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ delay: stat.delay + 0.2 }}
-                      className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-primary-700 to-primary-900 bg-clip-text text-transparent"
-                    >
+                    <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-primary-700 to-primary-900 bg-clip-text text-transparent">
                       {stat.value}
-                    </motion.div>
+                    </div>
                   </div>
 
                   {/* Label */}
@@ -213,30 +181,7 @@ const TestimonialSection = () => {
                   <div className="text-sm text-neutral-500">
                     {stat.description}
                   </div>
-
-                  {/* Progress Bar */}
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={inView ? { width: "100%" } : { width: 0 }}
-                    transition={{ delay: stat.delay + 0.3, duration: 1 }}
-                    className="mt-4 h-1 bg-gradient-to-r from-primary-300 to-primary-500 rounded-full"
-                  ></motion.div>
                 </div>
-
-                {/* Floating Particles */}
-                {[...Array(3)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={inView ? { opacity: 0.3, scale: 1 } : {}}
-                    transition={{ delay: stat.delay + i * 0.1 }}
-                    className="absolute w-2 h-2 bg-primary-400 rounded-full"
-                    style={{
-                      top: `${20 + i * 15}px`,
-                      right: `${10 + i * 10}px`,
-                    }}
-                  ></motion.div>
-                ))}
               </motion.div>
             ))}
 
@@ -247,58 +192,10 @@ const TestimonialSection = () => {
               transition={{ delay: 0.8 }}
               className="col-span-2 mt-8"
             >
-              <div className="bg-gradient-to-r from-primary-50/50 to-blue-50/50 rounded-2xl p-6 border border-primary-100">
-                <div className="flex flex-wrap items-center justify-center gap-6">
-                  {/* Partner Logos - Using placeholders */}
-                  {[
-                    { name: "Cambridge", color: "from-red-500 to-red-600" },
-                    { name: "British Council", color: "from-blue-500 to-blue-600" },
-                    { name: "IELTS", color: "from-green-500 to-green-600" },
-                    { name: "TOEFL", color: "from-purple-500 to-purple-600" }
-                  ].map((partner, index) => (
-                    <motion.div
-                      key={partner.name}
-                      initial={{ opacity: 0, scale: 0 }}
-                      animate={inView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ delay: 0.9 + index * 0.1 }}
-                      whileHover={{ y: -3 }}
-                      className="flex flex-col items-center"
-                    >
-                      <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${partner.color} flex items-center justify-center shadow-lg mb-2`}>
-                        <div className="text-white font-bold text-sm">{partner.name.charAt(0)}</div>
-                      </div>
-                      <span className="text-xs font-medium text-neutral-600">{partner.name}</span>
-                    </motion.div>
-                  ))}
-                </div>
-                
-                <motion.p
-                  initial={{ opacity: 0 }}
-                  animate={inView ? { opacity: 1 } : {}}
-                  transition={{ delay: 1.3 }}
-                  className="text-center text-sm text-neutral-500 mt-4"
-                >
-                  Recognized and partnered with global language education leaders
-                </motion.p>
-              </div>
+              
             </motion.div>
           </motion.div>
         </div>
-
-        {/* Decorative Lines */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={inView ? { scaleX: 1 } : {}}
-          transition={{ delay: 0.5, duration: 1 }}
-          className="hidden lg:block absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1 h-64 bg-gradient-to-b from-transparent via-primary-300 to-transparent"
-        ></motion.div>
-        
-        <motion.div
-          initial={{ scaleY: 0 }}
-          animate={inView ? { scaleY: 1 } : {}}
-          transition={{ delay: 0.7, duration: 1 }}
-          className="hidden lg:block absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-1 bg-gradient-to-r from-transparent via-primary-300 to-transparent"
-        ></motion.div>
       </div>
     </section>
   );

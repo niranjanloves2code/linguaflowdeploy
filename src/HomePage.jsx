@@ -5,9 +5,9 @@ import TestimonialSection from './sections/TestimonialSection';
 import ProgramDetails from './sections/ProgramDetails';
 import TrainingProcess from './sections/TrainingProcess';
 import CurriculumSection from './sections/CurriculumSection';
-import AdmissionsTimeline from './sections/AdmissionsTimeline';
+// import AdmissionsTimeline from './sections/AdmissionsTimeline';
 import PricingSection from './sections/PricingSection';
-import FinancingSection from './sections/FinancingSection';
+// import FinancingSection from './sections/FinancingSection';
 import Footer from './sections/Footer';
 
 const HomePage = () => {
@@ -24,9 +24,9 @@ const HomePage = () => {
         <ProgramDetails />
         <TrainingProcess />
         <CurriculumSection />
-        <AdmissionsTimeline />
+        {/* <AdmissionsTimeline /> */}
         <PricingSection />
-        <FinancingSection />
+        {/* <FinancingSection /> */}
         <Footer />
       </motion.div>
     </div>

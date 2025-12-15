@@ -131,18 +131,18 @@ const CurriculumSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Left Column - Tools & Techniques */}
-          <div>
-            {/* Tools Section */}
+        {/* Learning Tools & Techniques - Side by Side */}
+        <div className="mb-12">
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
+            {/* Learning Tools - Left Column */}
             <motion.div
               ref={ref}
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: -30 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8 }}
-              className="mb-12"
+              transition={{ duration: 0.6 }}
+              className="lg:flex-1"
             >
-              <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center justify-between mb-6">
                 <h3 className="text-2xl lg:text-3xl font-bold text-neutral-800">Learning Tools</h3>
                 <div className="flex items-center space-x-2">
                   <Zap className="w-5 h-5 text-primary-500" />
@@ -150,7 +150,7 @@ const CurriculumSection = () => {
                 </div>
               </div>
               
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 {tools.map((tool, index) => (
                   <motion.div
                     key={tool.name}
@@ -179,13 +179,14 @@ const CurriculumSection = () => {
               </div>
             </motion.div>
 
-            {/* Techniques Section */}
+            {/* Learning Techniques - Right Column */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: 30 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="lg:flex-1"
             >
-              <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center justify-between mb-6">
                 <h3 className="text-2xl lg:text-3xl font-bold text-neutral-800">Learning Techniques</h3>
                 <div className="flex items-center space-x-2">
                   <Brain className="w-5 h-5 text-secondary-500" />
@@ -197,9 +198,9 @@ const CurriculumSection = () => {
                 {techniques.map((technique, index) => (
                   <motion.div
                     key={technique.name}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 0, x: 20 }}
                     animate={inView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ delay: 0.3 + index * 0.1 }}
+                    transition={{ delay: 0.2 + index * 0.1 }}
                     whileHover={{ x: 5 }}
                     className="bg-white rounded-xl p-4 shadow-md hover:shadow-xl transition-all duration-300 border border-white/20 group"
                   >
@@ -225,215 +226,51 @@ const CurriculumSection = () => {
                 ))}
               </div>
             </motion.div>
+          </div>
 
-            {/* Milestones */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.6 }}
-              className="mt-12 bg-gradient-to-r from-primary-50 to-blue-50 rounded-2xl p-6 border border-primary-100"
-            >
-              <h4 className="text-lg font-bold text-neutral-800 mb-6 text-center">
-                Program Milestones
-              </h4>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Program Milestones - Centered Underneath */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.4 }}
+            className="mt-12 mx-auto max-w-3xl"
+          >
+            <div className="bg-gradient-to-r from-primary-50 to-blue-50 rounded-2xl p-8 border border-primary-100">
+              <div className="text-center mb-8">
+                <h4 className="text-2xl font-bold text-neutral-800">
+                  Program Milestones
+                </h4>
+                <p className="text-neutral-600 mt-2">
+                  What you'll achieve by the end of the program
+                </p>
+              </div>
+              
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
                 {milestones.map((milestone, index) => (
                   <motion.div
                     key={milestone.label}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={inView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ delay: 0.7 + index * 0.1 }}
-                    className="text-center"
+                    transition={{ delay: 0.5 + index * 0.1 }}
+                    className="text-center bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
                   >
-                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center mx-auto mb-2 shadow-sm">
-                      <milestone.icon className="w-5 h-5 text-primary-600" />
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary-100 to-primary-50 flex items-center justify-center mx-auto mb-3 shadow-sm">
+                      <milestone.icon className="w-6 h-6 text-primary-600" />
                     </div>
-                    <div className="text-xl font-bold text-neutral-800">{milestone.number}</div>
-                    <div className="text-xs text-neutral-500">{milestone.label}</div>
+                    <div className="text-2xl font-bold text-neutral-800 mb-1">{milestone.number}</div>
+                    <div className="text-sm text-neutral-500 font-medium">{milestone.label}</div>
                   </motion.div>
                 ))}
               </div>
-            </motion.div>
-          </div>
-
-          {/* Right Column - Curriculum Terms */}
-          <div>
-            {/* Term 1 */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="mb-12"
-            >
-              <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center space-x-4">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-                    <span className="text-white font-bold">01</span>
-                  </div>
-                  <div>
-                    <h3 className="text-2xl lg:text-3xl font-bold text-neutral-800">Term 1: Foundation</h3>
-                    <p className="text-primary-600">Months 1-3 • Core Skills Development</p>
-                  </div>
-                </div>
-                <Clock className="w-6 h-6 text-blue-500" />
-              </div>
-
-              <div className="space-y-6">
-                {term1Modules.map((module, index) => (
-                  <motion.div
-                    key={module.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={inView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: 0.2 + index * 0.15 }}
-                    whileHover={{ y: -3 }}
-                    className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-white/20 group"
-                  >
-                    <div className="flex items-start space-x-4 mb-4">
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br from-${module.color}-100 to-${module.color}-50 flex items-center justify-center flex-shrink-0`}>
-                        <module.icon className={`w-6 h-6 text-${module.color}-600`} />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <h4 className="text-xl font-bold text-neutral-800">{module.title}</h4>
-                          <motion.div
-                            animate={{ rotate: [0, 360] }}
-                            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                            className="opacity-0 group-hover:opacity-100 transition-opacity"
-                          >
-                            <Sparkles className="w-4 h-4 text-yellow-500" />
-                          </motion.div>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div className="space-y-2 pl-16">
-                      {module.topics.map((topic, topicIndex) => (
-                        <motion.div
-                          key={topic}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={inView ? { opacity: 1, x: 0 } : {}}
-                          transition={{ delay: 0.3 + index * 0.15 + topicIndex * 0.05 }}
-                          className="flex items-center space-x-3"
-                        >
-                          <div className="w-1.5 h-1.5 rounded-full bg-primary-400"></div>
-                          <span className="text-neutral-700">{topic}</span>
-                        </motion.div>
-                      ))}
-                    </div>
-
-                    {/* Progress Bar */}
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={inView ? { width: '100%' } : {}}
-                      transition={{ delay: 0.5 + index * 0.1, duration: 1 }}
-                      className={`h-1 bg-gradient-to-r from-${module.color}-300 to-${module.color}-500 rounded-full mt-4`}
-                    ></motion.div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Term 2 */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center space-x-4">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
-                    <span className="text-white font-bold">02</span>
-                  </div>
-                  <div>
-                    <h3 className="text-2xl lg:text-3xl font-bold text-neutral-800">Term 2: Mastery</h3>
-                    <p className="text-primary-600">Months 4-6 • Advanced Application</p>
-                  </div>
-                </div>
-                <TrendingUp className="w-6 h-6 text-amber-500" />
-              </div>
-
-              <div className="space-y-6">
-                {term2Modules.map((module, index) => (
-                  <motion.div
-                    key={module.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={inView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: 0.4 + index * 0.15 }}
-                    whileHover={{ y: -3 }}
-                    className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-white/20 group"
-                  >
-                    <div className="flex items-start space-x-4 mb-4">
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br from-${module.color}-100 to-${module.color}-50 flex items-center justify-center flex-shrink-0`}>
-                        <module.icon className={`w-6 h-6 text-${module.color}-600`} />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <h4 className="text-xl font-bold text-neutral-800">{module.title}</h4>
-                          <motion.div
-                            animate={{ scale: [1, 1.2, 1] }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                            className="opacity-0 group-hover:opacity-100 transition-opacity"
-                          >
-                            <Zap className="w-4 h-4 text-yellow-500" />
-                          </motion.div>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div className="space-y-2 pl-16">
-                      {module.topics.map((topic, topicIndex) => (
-                        <motion.div
-                          key={topic}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={inView ? { opacity: 1, x: 0 } : {}}
-                          transition={{ delay: 0.5 + index * 0.15 + topicIndex * 0.05 }}
-                          className="flex items-center space-x-3"
-                        >
-                          <div className="w-1.5 h-1.5 rounded-full bg-primary-400"></div>
-                          <span className="text-neutral-700">{topic}</span>
-                        </motion.div>
-                      ))}
-                    </div>
-
-                    {/* Progress Bar */}
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={inView ? { width: '100%' } : {}}
-                      transition={{ delay: 0.7 + index * 0.1, duration: 1 }}
-                      className={`h-1 bg-gradient-to-r from-${module.color}-300 to-${module.color}-500 rounded-full mt-4`}
-                    ></motion.div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Certification Note */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.8 }}
-              className="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-6 border border-indigo-100"
-            >
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
-                  <Award className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-neutral-800 mb-1">Internationally Recognized Certification</h4>
-                  <p className="text-sm text-neutral-600">
-                    Upon completion, receive certification recognized by global employers and educational institutions.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
 
         {/* CTA Bottom */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 1 }}
+          transition={{ delay: 0.8 }}
           className="mt-16 text-center"
         >
           <div className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-primary-100 to-primary-50 border border-primary-200 mb-6">
